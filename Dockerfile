@@ -3,7 +3,7 @@
 # ==============================================================================
 # Node 24 LTS: ws-scrcpy's node-pty 0.10 builds through nan, which does not
 # compile against Node 26's V8 (renovate.json holds the major at 24)
-FROM node:24-alpine@sha256:427a23a8622a9e535f4b665861ed9a07ee18b11955de2ba73e461681beaafb44 AS web-builder
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS web-builder
 
 RUN apk add --no-cache git python3 make g++ gcc musl-dev
 
@@ -19,7 +19,7 @@ RUN git clone https://github.com/NetrisTV/ws-scrcpy.git . && \
 # STAGE 2: FINAL PRODUCTION PYTHON RUNTIME
 # ==============================================================================
 # Must use the exact same Node base image so the compiled C++ binaries match the engine!
-FROM node:24-alpine@sha256:427a23a8622a9e535f4b665861ed9a07ee18b11955de2ba73e461681beaafb44
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 # Install Python, ADB, scrcpy, and required system tools directly via apk
 RUN apk add --no-cache \
